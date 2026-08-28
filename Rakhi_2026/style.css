@@ -1,0 +1,1189 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+}
+
+.screen {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#opening-screen {
+    background:
+        radial-gradient(circle at center, #3b1d2b 0%, #1b0d18 45%, #090509 100%);
+    color: white;
+    text-align: center;
+    cursor: pointer;
+}
+
+.opening-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    animation: fadeIn 2s ease;
+}
+
+.sparkle {
+    font-size: 28px;
+    animation: sparkle 2s infinite ease-in-out;
+}
+
+.small-text {
+    font-size: 18px;
+    letter-spacing: 2px;
+    opacity: 0.85;
+}
+
+.opening-content h1 {
+    font-size: 70px;
+    font-weight: normal;
+    animation: heartBeat 2s infinite;
+}
+
+.tap-text {
+    margin-top: 20px;
+    font-size: 15px;
+    letter-spacing: 3px;
+    opacity: 0.7;
+    animation: pulse 2s infinite;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sparkle animation */
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(180deg);
+    }
+}
+
+/* Heart animation */
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* Tap text animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .small-text {
+        font-size: 16px;
+    }
+
+    .opening-content h1 {
+        font-size: 60px;
+    }
+
+    .tap-text {
+        font-size: 13px;
+    }
+}
+
+#intro-screen {
+    display: none;
+    background:
+        radial-gradient(circle at center, #4a2631 0%, #1b0d18 50%, #090509 100%);
+    color: white;
+    text-align: center;
+}
+
+.intro-content {
+    width: 90%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: introAppear 1.5s ease;
+}
+
+.ganesha-container {
+    width: 200px;
+    height: 200px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.ganesha-image {
+    width: 250px;
+    height: 250px;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 18px rgba(255, 200, 150, 0.35));
+
+    animation: ganeshaFloat 3s infinite ease-in-out;
+}
+
+.ganesha-placeholder {
+    font-size: 100px;
+    animation: ganeshaFloat 3s infinite ease-in-out;
+}
+
+.blessing-text {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.intro-message {
+    max-width: 400px;
+    font-size: 17px;
+    line-height: 1.7;
+    opacity: 0.8;
+}
+
+#continue-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#continue-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ganeshaFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+#personal-screen {
+    display: none;
+    background:
+        radial-gradient(circle at center, #40202d 0%, #180b15 55%, #080408 100%);
+    color: white;
+    text-align: center;
+}
+
+.personal-content {
+    width: 90%;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    animation: personalAppear 1.5s ease;
+}
+
+.personal-icon {
+    font-size: 65px;
+    animation: heartBeat 2s infinite;
+}
+
+.personal-small {
+    font-size: 18px;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+.personal-content h2 {
+    max-width: 500px;
+    font-size: 27px;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.personal-message {
+    font-size: 19px;
+    opacity: 0.85;
+}
+
+#rakhi-btn {
+    margin-top: 15px;
+    padding: 13px 32px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #351522;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#rakhi-btn:hover {
+    transform: scale(1.05);
+}
+
+@keyframes personalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .personal-content h2 {
+        font-size: 22px;
+    }
+
+    .personal-message {
+        font-size: 17px;
+    }
+
+    .personal-small {
+        font-size: 16px;
+    }
+
+}
+#rakhi-screen {
+    display: none;
+    background:
+        radial-gradient(circle at center, #542437 0%, #210d19 50%, #080408 100%);
+    color: white;
+    text-align: center;
+}
+
+.rakhi-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    animation: revealAppear 1.5s ease;
+}
+
+.reveal-small {
+    font-size: 18px;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+#rakhi-wrapper {
+    width: 210px;
+    height: 210px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    box-shadow:
+        0 0 30px rgba(255, 200, 150, 0.15),
+        inset 0 0 30px rgba(255, 255, 255, 0.04);
+
+    cursor: pointer;
+
+    animation: rakhiFloat 3s infinite ease-in-out;
+
+    transition: 0.4s ease;
+}
+
+#rakhi {
+    width: 170px;
+    height: 170px;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 15px rgba(255, 200, 150, 0.4));
+
+    transition: 0.4s ease;
+}
+#rakhi-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.rakhi-content h2 {
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.reveal-hint {
+    font-size: 14px;
+    opacity: 0.55;
+    letter-spacing: 1px;
+}
+
+@keyframes revealAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes rakhiFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    #rakhi-wrapper {
+        width: 160px;
+        height: 160px;
+    }
+
+   #rakhi {
+    width: 150px;
+    height: 150px;
+}
+
+    .rakhi-content h2 {
+        font-size: 22px;
+    }
+
+}
+#celebration {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    animation: celebrationAppear 1.5s ease;
+}
+
+#celebration h1 {
+    font-size: 30px;
+    font-weight: 500;
+}
+
+#celebration p {
+    font-size: 17px;
+    opacity: 0.8;
+}
+
+.diyas {
+    font-size: 35px;
+    letter-spacing: 8px;
+
+    animation: diyaGlow 2s infinite ease-in-out;
+
+    filter:
+        drop-shadow(0 0 8px rgba(255, 180, 80, 0.5))
+        drop-shadow(0 0 20px rgba(255, 150, 50, 0.3));
+}
+@keyframes celebrationAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes diyaGlow {
+
+    0%, 100% {
+        transform: scale(1);
+        filter:
+            drop-shadow(0 0 8px rgba(255, 180, 80, 0.5))
+            drop-shadow(0 0 20px rgba(255, 150, 50, 0.3));
+    }
+
+    50% {
+        transform: scale(1.08);
+        filter:
+            brightness(1.3)
+            drop-shadow(0 0 12px rgba(255, 200, 100, 0.8))
+            drop-shadow(0 0 30px rgba(255, 160, 60, 0.5));
+    }
+
+}
+
+
+/* =========================================
+   FALLING FLOWERS
+   ========================================= */
+
+.flower {
+    position: fixed;
+    top: -50px;
+
+    font-size: 25px;
+
+    pointer-events: none;
+
+    animation: flowerFall linear forwards;
+
+    z-index: 10;
+}
+
+@keyframes flowerFall {
+
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    25% {
+        transform: translate(25px, 25vh) rotate(90deg);
+    }
+
+    50% {
+        transform: translate(-25px, 50vh) rotate(180deg);
+    }
+
+    75% {
+        transform: translate(30px, 75vh) rotate(270deg);
+    }
+
+    100% {
+        transform: translate(-20px, 110vh) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+/* =========================================
+   SPARKLES
+   ========================================= */
+
+.sparkle-particle {
+    position: fixed;
+
+    pointer-events: none;
+
+    font-size: 20px;
+
+    animation: sparkleExplosion 1.5s ease-out forwards;
+}
+
+@keyframes sparkleExplosion {
+
+    0% {
+        opacity: 1;
+        transform: scale(0.5);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(2) translateY(-100px);
+    }
+
+}
+
+/* =========================================
+   RAKHI REVEAL ANIMATION
+   ========================================= */
+
+.rakhi-reveal {
+    animation: rakhiReveal 0.8s ease forwards !important;
+
+    box-shadow:
+        0 0 30px rgba(255, 220, 170, 0.4),
+        0 0 60px rgba(255, 180, 120, 0.25),
+        inset 0 0 30px rgba(255, 255, 255, 0.08);
+}
+
+.rakhi-reveal #rakhi {
+    animation: rakhiGlow 0.8s ease forwards;
+}
+
+@keyframes rakhiReveal {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+
+    100% {
+        transform: scale(1.05);
+    }
+
+}
+
+@keyframes rakhiGlow {
+
+    0% {
+        transform: scale(1);
+        filter:
+            drop-shadow(0 0 15px rgba(255, 200, 150, 0.4));
+    }
+
+    50% {
+        transform: scale(1.15);
+        filter:
+            drop-shadow(0 0 30px rgba(255, 220, 160, 0.9));
+    }
+
+    100% {
+        transform: scale(1);
+        filter:
+            drop-shadow(0 0 20px rgba(255, 210, 150, 0.7));
+    }
+
+}
+/* =========================================
+   SISTER SELECTION SCREEN
+   ========================================= */
+
+#sister-screen {
+    display: none;
+    background:
+        radial-gradient(circle at center, #40202d 0%, #180b15 55%, #080408 100%);
+    color: white;
+    text-align: center;
+}
+
+.sister-content {
+    width: 90%;
+    max-width: 500px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+
+    animation: sisterAppear 1.5s ease;
+}
+
+.sister-icon {
+    font-size: 55px;
+
+    animation: heartBeat 2s infinite;
+}
+
+.sister-small {
+    font-size: 17px;
+    opacity: 0.75;
+}
+
+.sister-content h2 {
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.sister-hint {
+    font-size: 15px;
+    opacity: 0.55;
+}
+
+.sister-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 80%;
+    max-width: 300px;
+
+    margin-top: 10px;
+}
+
+.sister-btn {
+    padding: 13px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.sister-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+@keyframes sisterAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+/* =========================================
+   PERSONAL MESSAGE SCREEN
+   ========================================= */
+
+#message-screen {
+    display: none;
+    background:
+        radial-gradient(circle at center, #462332 0%, #1b0c17 55%, #080408 100%);
+    color: white;
+    text-align: center;
+}
+
+.message-content {
+    width: 90%;
+    max-width: 550px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+
+    animation: messageAppear 1.5s ease;
+}
+
+.message-heart {
+    font-size: 55px;
+
+    animation: heartBeat 2s infinite;
+}
+
+.message-small {
+    font-size: 16px;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+#sister-name {
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.message-card {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 25px;
+
+    margin-top: 5px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+#sister-message {
+    font-size: 17px;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+#final-btn {
+    margin-top: 12px;
+
+    padding: 13px 30px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: white;
+    color: #351522;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+#final-btn:hover {
+    transform: scale(1.05);
+}
+
+@keyframes messageAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    #sister-name {
+        font-size: 26px;
+    }
+
+    .message-card {
+        padding: 20px;
+    }
+
+    #sister-message {
+        font-size: 16px;
+    }
+
+}
+/* =========================================
+   FINAL CELEBRATION SCREEN
+   ========================================= */
+
+#final-screen {
+    display: none;
+
+    background:
+        radial-gradient(circle at center, #5a2939 0%, #220d1a 50%, #080408 100%);
+
+    color: white;
+    text-align: center;
+}
+
+.final-content {
+    width: 90%;
+    max-width: 600px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 20px;
+
+    animation: finalAppear 1.8s ease;
+}
+
+.final-diyas {
+    font-size: 38px;
+    letter-spacing: 12px;
+
+    animation: diyaGlow 2s infinite ease-in-out;
+
+    filter:
+        drop-shadow(0 0 10px rgba(255, 180, 80, 0.5))
+        drop-shadow(0 0 25px rgba(255, 150, 50, 0.3));
+}
+
+.final-rakhi {
+    width: 160px;
+    height: 160px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.final-rakhi img {
+    width: 150px;
+    height: 150px;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 25px rgba(255, 210, 150, 0.65));
+
+    animation: finalRakhiFloat 3s infinite ease-in-out;
+}
+
+.final-small {
+    font-size: 17px;
+    opacity: 0.7;
+    letter-spacing: 1px;
+}
+
+.final-content h1 {
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.final-message {
+    font-size: 17px;
+    line-height: 1.8;
+    opacity: 0.85;
+}
+
+.final-signature {
+    margin-top: 8px;
+
+    font-size: 18px;
+
+    opacity: 0.8;
+}
+
+@keyframes finalAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes finalRakhiFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .final-diyas {
+        font-size: 32px;
+    }
+
+    .final-rakhi {
+        width: 130px;
+        height: 130px;
+    }
+
+    .final-rakhi img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .final-content h1 {
+        font-size: 26px;
+    }
+
+    .final-message {
+        font-size: 16px;
+    }
+
+}
+
+/* =========================================
+   BACKGROUND PARTICLES
+   ========================================= */
+
+#particles {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+
+    bottom: -20px;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 220, 170, 0.7);
+
+    box-shadow:
+        0 0 8px rgba(255, 220, 170, 0.5);
+
+    animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    80% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-110vh) scale(1);
+        opacity: 0;
+    }
+
+}
+/* =========================================
+   FINAL MOBILE OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        overflow: hidden;
+    }
+
+    .screen {
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    /* Opening */
+    .opening-content {
+        width: 100%;
+    }
+
+    .small-text {
+        font-size: 16px;
+    }
+
+    .opening-content h1 {
+        font-size: 60px;
+    }
+
+    /* Ganesha */
+    .ganesha-container {
+        width: 140px;
+        height: 140px;
+    }
+
+    .ganesha-image {
+        width: 105px;
+        height: 105px;
+    }
+
+    .blessing-text {
+        font-size: 22px;
+    }
+
+    .intro-message {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+
+    /* Personal screen */
+    .personal-content {
+        width: 100%;
+    }
+
+    .personal-icon {
+        font-size: 55px;
+    }
+
+    .personal-content h2 {
+        font-size: 22px;
+        line-height: 1.5;
+    }
+
+    .personal-message {
+        font-size: 17px;
+    }
+
+    /* Rakhi */
+    .rakhi-content {
+        width: 100%;
+    }
+
+    #rakhi-wrapper {
+        width: 180px;
+        height: 180px;
+    }
+
+    #rakhi {
+        width: 110px;
+        height: 110px;
+    }
+
+    .reveal-small {
+        font-size: 16px;
+    }
+
+    .rakhi-content h2 {
+        font-size: 22px;
+    }
+
+    /* Sister selection */
+    .sister-content {
+        width: 100%;
+    }
+
+    .sister-content h2 {
+        font-size: 27px;
+    }
+
+    .sister-buttons {
+        width: 85%;
+        max-width: 320px;
+    }
+
+    .sister-btn {
+        padding: 14px 20px;
+        font-size: 16px;
+    }
+
+    /* Message */
+    .message-content {
+        width: 100%;
+    }
+
+    #sister-name {
+        font-size: 26px;
+    }
+
+    .message-card {
+        padding: 20px;
+    }
+
+    #sister-message {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    /* Final */
+    .final-content {
+        width: 100%;
+    }
+
+    .final-diyas {
+        font-size: 30px;
+        letter-spacing: 7px;
+    }
+
+    .final-rakhi {
+        width: 130px;
+        height: 130px;
+    }
+
+    .final-rakhi img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .final-content h1 {
+        font-size: 26px;
+        line-height: 1.4;
+    }
+
+    .final-message {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .final-signature {
+        font-size: 17px;
+    }
+
+}
